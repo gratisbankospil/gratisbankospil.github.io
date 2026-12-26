@@ -41,24 +41,73 @@
 @media(max-width:760px){.history-bottom{padding:18px}}
 
 
-/* Banko-nummertrækker: brug den tilgængelige sidebredde */
-.banko-tool-page{
-  width: min(100% - 48px, 1600px);
-  max-width: 1600px;
-  margin-left: auto;
-  margin-right: auto;
-}
-.banko-tool-page .caller-layout{
-  display:grid;
-  grid-template-columns:minmax(0,1fr);
-  width:100%;
-}
-.banko-tool-page .caller-main{
-  width:100%;
-  min-width:0;
-}
-@media(max-width:760px){
-  .banko-tool-page{
-    width:calc(100% - 36px);
+/* Kontrolarket: skjult på skærmen og udskrives på sin egen A4-side */
+.number-control-sheet{display:none}
+@media print{
+  .number-control-sheet{
+    display:block!important;
+    width:100%;
+    box-sizing:border-box;
+    min-height:270mm;
+    margin:0!important;
+    padding:8mm 6mm!important;
+    background:#fff!important;
+    color:#172b27!important;
+    page-break-before:always;
+    break-before:page;
+    page-break-inside:avoid;
+    break-inside:avoid;
+  }
+  .number-control-sheet h2{
+    display:block!important;
+    margin:0 0 3mm!important;
+    padding:0!important;
+    color:#172b27!important;
+    text-align:left;
+    font-size:19pt!important;
+    line-height:1.2;
+    font-weight:800;
+  }
+  .number-control-sheet>p{
+    display:block!important;
+    margin:0 0 7mm!important;
+    color:#78847e!important;
+    font-size:10pt!important;
+    line-height:1.4;
+  }
+  .number-control-grid{
+    display:grid!important;
+    grid-template-columns:repeat(10,minmax(0,1fr))!important;
+    gap:2.2mm!important;
+    width:100%;
+  }
+  .number-control-cell{
+    box-sizing:border-box;
+    min-width:0;
+    height:17.5mm;
+    padding:1.5mm 2mm;
+    border:1px solid #dfe4e0;
+    border-radius:2mm;
+    display:flex!important;
+    align-items:center;
+    justify-content:space-between;
+    gap:1mm;
+    color:#87918c!important;
+    background:#fff!important;
+    font-size:11pt!important;
+    font-weight:700;
+    line-height:1;
+    page-break-inside:avoid;
+    break-inside:avoid;
+  }
+  .number-control-box{
+    display:block!important;
+    width:6mm;
+    height:6mm;
+    box-sizing:border-box;
+    flex:0 0 6mm;
+    border:1.2px solid #aeb8b2;
+    border-radius:1mm;
+    background:#fff!important;
   }
 }
