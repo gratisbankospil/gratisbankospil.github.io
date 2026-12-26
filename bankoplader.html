@@ -1,6 +1,11 @@
 <!doctype html>
 <html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lav gratis bankoplader som PDF – klar til print</title><meta name="description" content="Generér gratis danske bankoplader med 90 numre. Vælg antal plader, lav unikke bankoplader og print eller gem dem som PDF."><meta name="robots" content="index,follow"><link rel="canonical" href="https://gratisbankospil.github.io/bankoplader.html"><link rel="stylesheet" href="style.css"></head>
-<body><header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">90</span><span>Gratis<span class="brand-accent">Banko</span>Spil</span></a><nav><a href="banko.html">Spil banko</a><a href="bankoplader.html">Lav bankoplader</a><a href="regler.html">Bankoregler</a></nav></header>
+<body><header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">90</span><span>Gratis<span class="brand-accent">Banko</span>Spil</span></a><nav aria-label="Hovedmenu">
+<a href="bankoplader.html" aria-current="page">Bankoplader</a>
+<a href="banko.html">Nummertrækker</a>
+<a href="regler.html">Bankoregler</a>
+<a href="banko-lingo.html">Banko Lingo</a>
+</nav></header>
 <main class="tool-page"><p class="eyebrow">GRATIS PDF-GENERATOR</p><h1>Lav dine egne bankoplader</h1><p class="lead">Generér klassiske danske bankoplader med 3 rækker, 9 kolonner og 15 tal pr. plade. Hver plade får sin egen kombination.</p>
 <section class="generator-box"><label for="quantity">Hvor mange bankoplader skal du bruge?</label><div class="generator-controls"><input id="quantity" type="number" min="1" max="300" value="10"><button id="generate" class="button button-primary">Generér bankoplader</button></div><p class="small-note">Du kan generere op til 300 plader ad gangen. Pladerne laves direkte i din browser.</p></section>
 <div id="result-area" hidden><div class="result-heading"><div><h2>Dine bankoplader</h2><p id="result-count" class="muted"></p></div><button id="print" class="button button-primary">Print / Gem som PDF</button></div><div id="cards" class="cards-preview"></div></div>
