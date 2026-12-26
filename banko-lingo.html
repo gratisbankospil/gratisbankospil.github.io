@@ -41,19 +41,20 @@
     .callout a{color:#f0d98f;font-weight:700}
     footer{background:white;border-top:1px solid var(--line);padding:24px 28px}
     .foot{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:16px;color:var(--muted);font-size:.9rem}
-    @media(max-width:680px){nav{align-items:flex-start;flex-direction:column;padding:16px 20px}.navlinks{gap:12px 16px}main{padding:38px 20px 56px}.lingo-grid{grid-template-columns:1fr}.foot{flex-direction:column}}
+    @media(max-width:760px){.site-header{height:auto;min-height:70px;align-items:flex-start;padding:16px 20px;gap:15px;flex-direction:column}.site-header nav{gap:17px;flex-wrap:wrap}.site-header nav a{font-size:12px}main{padding:38px 20px 56px}.lingo-grid{grid-template-columns:1fr}.foot{flex-direction:column}}
   </style>
 </head>
 <body>
 <header class="site-header">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">90</span>
+    <span>Gratis<span class="brand-accent">Banko</span>Spil</span>
+  </a>
   <nav aria-label="Hovedmenu">
-    <a class="brand" href="index.html">GratisBankoSpil</a>
-    <div class="navlinks">
-      <a href="bankoplader.html">Bankoplader</a>
-      <a href="banko.html">Nummertrækker</a>
-      <a href="regler.html">Bankoregler</a>
-      <a href="banko-lingo.html" aria-current="page">Banko Lingo</a>
-    </div>
+    <a href="banko.html">Spil banko</a>
+    <a href="bankoplader.html">Lav bankoplader</a>
+    <a href="regler.html">Bankoregler</a>
+    <a href="banko-lingo.html" aria-current="page">Banko Lingo</a>
   </nav>
 </header>
 
