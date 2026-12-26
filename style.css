@@ -50,3 +50,16 @@
     border:1.2pt solid #263c33;border-radius:1mm;
   }
 }
+
+/* Rettelse til nummertrækkerens brede layout og historik nederst */
+.banko-tool-page{max-width:1440px;width:100%;}
+.banko-tool-page .caller-layout{display:block;grid-template-columns:1fr;gap:0;width:100%;}
+.banko-tool-page .caller-main{width:100%;max-width:none;padding:30px 28px 26px;}
+.banko-tool-page .number-board{width:100%;margin-top:22px;}
+.banko-tool-page .history-bottom{width:100%;margin-top:22px;padding:25px;background:#fff;border:1px solid var(--line);border-radius:18px;}
+.banko-tool-page .history-list{min-height:28px;}
+@media(max-width:760px){
+  .banko-tool-page{padding:40px 18px 60px;}
+  .banko-tool-page .caller-main{padding:25px 16px;}
+  .banko-tool-page .caller-ball{width:160px;height:160px;font-size:58px;}
+}
