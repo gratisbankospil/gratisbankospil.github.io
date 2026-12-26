@@ -41,55 +41,24 @@
 @media(max-width:760px){.history-bottom{padding:18px}}
 
 
-/* Print-only control sheet with all 90 bingo numbers */
-.number-control-sheet{display:none}
-@media print{
-  .number-control-sheet{
-    display:block!important;
-    page-break-before:always;
-    break-before:page;
-    page-break-inside:avoid;
-    break-inside:avoid;
-    width:100%;
-    min-height:265mm;
-    padding:4mm 2mm;
-    color:#172b27;
-    background:#fff;
-  }
-  .number-control-sheet h2{
-    margin:0 0 2mm;
-    text-align:center;
-    font:800 19pt Manrope,sans-serif;
-    letter-spacing:.2px;
-  }
-  .number-control-sheet>p{
-    margin:0 0 8mm;
-    text-align:center;
-    color:#4d5e56;
-    font-size:10pt;
-  }
-  .number-control-grid{
-    display:grid;
-    grid-template-columns:repeat(10,minmax(0,1fr));
-    gap:3mm;
-  }
-  .number-control-cell{
-    height:21mm;
-    border:1px solid #8b9991;
-    border-radius:2mm;
-    display:flex;
-    align-items:center;
-    justify-content:space-around;
-    gap:1mm;
-    font:700 13pt Manrope,sans-serif;
-    break-inside:avoid;
-  }
-  .number-control-box{
-    display:block;
-    width:8mm;
-    height:8mm;
-    border:1.2pt solid #263c33;
-    border-radius:1mm;
-    flex:0 0 8mm;
+/* Banko-nummertrækker: brug den tilgængelige sidebredde */
+.banko-tool-page{
+  width: min(100% - 48px, 1600px);
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.banko-tool-page .caller-layout{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  width:100%;
+}
+.banko-tool-page .caller-main{
+  width:100%;
+  min-width:0;
+}
+@media(max-width:760px){
+  .banko-tool-page{
+    width:calc(100% - 36px);
   }
 }
