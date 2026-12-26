@@ -150,20 +150,26 @@
       .quick-links { grid-template-columns: 1fr; }
       .footer-inner { flex-direction: column; }
     }
-  </style>
+  
+/* Fælles topmenu – samme udseende som banko.html */
+.site-header{height:78px;display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,24px);background:#fff;border-bottom:1px solid #e4e9e3;box-sizing:border-box}
+.site-header .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#123c35;font-family:Manrope,sans-serif;font-weight:800;font-size:19px;letter-spacing:normal}
+.site-header .brand-mark{width:37px;height:37px;flex:0 0 37px;border-radius:12px;background:#123c35;color:white;display:grid;place-items:center;font-size:14px}
+.site-header .brand-accent{color:#b17d25}
+.site-header nav{max-width:none;margin:0;padding:0;display:flex;align-items:center;justify-content:flex-end;gap:28px;flex-wrap:nowrap}
+.site-header nav a{color:#172b27;text-decoration:none;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;white-space:nowrap}
+.site-header nav a:hover{color:#1d6253}
+@media(max-width:760px){.site-header{height:auto;min-height:70px;align-items:flex-start;padding:16px 20px;gap:15px;flex-direction:column}.site-header nav{gap:17px;flex-wrap:wrap;justify-content:flex-start}.site-header nav a{font-size:12px}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
-  <header class="site-header">
-    <nav class="nav" aria-label="Hovedmenu">
-      <a class="brand" href="index.html">GratisBankoSpil</a>
-      <div class="nav-links">
-        <a href="bankoplader.html">Bankoplader</a>
-        <a href="banko.html">Nummertrækker</a>
-        <a href="regler.html" aria-current="page">Bankoregler</a>
-        <a href="banko-lingo.html">Banko Lingo</a>
-      </div>
-    </nav>
-  </header>
+  <header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">90</span><span>Gratis<span class="brand-accent">Banko</span>Spil</span></a><nav aria-label="Hovedmenu">
+<a href="bankoplader.html">Bankoplader</a>
+<a href="banko.html">Nummertrækker</a>
+<a href="regler.html" aria-current="page">Bankoregler</a>
+<a href="banko-lingo.html">Banko Lingo</a>
+</nav></header>
 
   <main>
     <p class="eyebrow">Dansk banko · 1–90</p>
