@@ -18,6 +18,22 @@ function makeCard(){
   return rows;
 }
 function signature(rows){return rows.map(r=>r.map(v=>v??'-').join(',')).join('|')}
-function createCard(rows,index){const article=document.createElement('article');article.className='bingo-card';const h=document.createElement('h3');h.textContent=`BANKOPLADE ${index+1}`;article.appendChild(h);const table=document.createElement('table');table.className='bingo-table';const body=document.createElement('tbody');rows.forEach(row=>{const tr=document.createElement('tr');row.forEach(v=>{const td=document.createElement('td');if(v===null){td.className='empty';td.innerHTML='&nbsp;'}else td.textContent=v;tr.appendChild(td)});body.appendChild(tr)});table.appendChild(body);article.appendChild(table);return article}
+function createCard(rows,index){
+  const article=document.createElement('article');article.className='bingo-card';
+  const h=document.createElement('h3');h.textContent=`BANKOPLADE ${index+1}`;article.appendChild(h);
+  const table=document.createElement('table');table.className='bingo-table';const body=document.createElement('tbody');
+  rows.forEach(row=>{const tr=document.createElement('tr');row.forEach(v=>{const td=document.createElement('td');if(v===null){td.className='empty';td.innerHTML='&nbsp;'}else td.textContent=v;tr.appendChild(td)});body.appendChild(tr)});
+  table.appendChild(body);article.appendChild(table);
+  const footer=document.createElement('div');footer.className='bingo-card-footer';
+  const brand=document.createElement('div');brand.className='bingo-card-brand';
+  const name=document.createElement('strong');name.textContent='GratisBankoSpil';
+  const url=document.createElement('span');url.textContent='gratisbankospil.github.io';
+  brand.append(name,url);
+  const qr=document.createElement('div');qr.className='bingo-qr';qr.setAttribute('role','img');qr.setAttribute('aria-label','QR-kode til GratisBankoSpil');
+  footer.append(brand,qr);article.appendChild(footer);
+  if(window.QRCode){new QRCode(qr,{text:'https://gratisbankospil.github.io/',width:76,height:76,colorDark:'#172b27',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});}
+  else {qr.textContent='QR-kode kræver internetforbindelse';qr.classList.add('qr-unavailable');}
+  return article;
+}
 generate.addEventListener('click',()=>{const n=Math.max(1,Math.min(300,parseInt(qty.value,10)||1));qty.value=n;cardsEl.innerHTML='';const seen=new Set();let made=0,attempts=0;while(made<n&&attempts<n*100){attempts++;const rows=makeCard(),key=signature(rows);if(seen.has(key))continue;seen.add(key);cardsEl.appendChild(createCard(rows,made++))}document.getElementById('result-count').textContent=`${made} unikke bankoplader genereret`;area.hidden=false;area.scrollIntoView({behavior:'smooth'})});
 document.getElementById('print').addEventListener('click',()=>window.print());
