@@ -31,7 +31,7 @@ function createCard(rows,index){
   brand.append(name,url);
   const qr=document.createElement('div');qr.className='bingo-qr';qr.setAttribute('role','img');qr.setAttribute('aria-label','QR-kode til GratisBankoSpil');
   footer.append(brand,qr);article.appendChild(footer);
-  if(window.QRCode){new QRCode(qr,{text:'https://gratisbankospil.github.io/',width:76,height:76,colorDark:'#172b27',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});}
+  if(window.QRCode){new QRCode(qr,{text:'https://gratisbankospil.github.io/',width:42,height:42,colorDark:'#172b27',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});}
   else {qr.textContent='QR-kode kræver internetforbindelse';qr.classList.add('qr-unavailable');}
   return article;
 }
