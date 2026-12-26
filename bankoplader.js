@@ -35,5 +35,30 @@ function createCard(rows,index){
   else {qr.textContent='QR-kode kræver internetforbindelse';qr.classList.add('qr-unavailable');}
   return article;
 }
-generate.addEventListener('click',()=>{const n=Math.max(1,Math.min(300,parseInt(qty.value,10)||1));qty.value=n;cardsEl.innerHTML='';const seen=new Set();let made=0,attempts=0;while(made<n&&attempts<n*100){attempts++;const rows=makeCard(),key=signature(rows);if(seen.has(key))continue;seen.add(key);cardsEl.appendChild(createCard(rows,made++))}document.getElementById('result-count').textContent=`${made} unikke bankoplader genereret`;area.hidden=false;area.scrollIntoView({behavior:'smooth'})});
+
+function createNumberControlSheet(){
+  const sheet=document.createElement('section');
+  sheet.className='number-control-sheet';
+  const heading=document.createElement('h2');
+  heading.textContent='BANKO – NUMMERKONTROL';
+  const note=document.createElement('p');
+  note.textContent='Sæt kryds ved hvert nummer, efterhånden som det bliver trukket.';
+  const grid=document.createElement('div');
+  grid.className='number-control-grid';
+  for(let n=1;n<=90;n++){
+    const cell=document.createElement('div');
+    cell.className='number-control-cell';
+    const number=document.createElement('span');
+    number.textContent=n;
+    const mark=document.createElement('span');
+    mark.className='number-control-box';
+    mark.setAttribute('aria-hidden','true');
+    cell.append(number,mark);
+    grid.appendChild(cell);
+  }
+  sheet.append(heading,note,grid);
+  return sheet;
+}
+
+generate.addEventListener('click',()=>{const n=Math.max(1,Math.min(300,parseInt(qty.value,10)||1));qty.value=n;cardsEl.innerHTML='';const seen=new Set();let made=0,attempts=0;while(made<n&&attempts<n*100){attempts++;const rows=makeCard(),key=signature(rows);if(seen.has(key))continue;seen.add(key);cardsEl.appendChild(createCard(rows,made++))}cardsEl.appendChild(createNumberControlSheet());document.getElementById('result-count').textContent=`${made} unikke bankoplader genereret`;area.hidden=false;area.scrollIntoView({behavior:'smooth'})});
 document.getElementById('print').addEventListener('click',()=>window.print());
